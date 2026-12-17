@@ -10,6 +10,7 @@ function draw() {
   background(30);
   fill(100, 200, 255);
   noStroke();
+  frameRate(10);
   // circle(mouseX, mouseY, 10);
   nodeManager.drawNodes();
   // stroke('white');
@@ -54,6 +55,7 @@ function mouseDragged() {
 class NodeManager {
   mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
   Nodes = [];
+  filledShape = false;
 
   toggelCapture() {
     this.mode = this.mode ? 0 : 1;
@@ -61,6 +63,10 @@ class NodeManager {
 
   toggleSelectNode(){
     this.mode = this.mode == 2 ? 0 : 2;
+  }
+
+  toggleFilledShape(){
+    this.filledShape = !this.filledShape;
   }
 
   clearPoints() {
@@ -100,19 +106,29 @@ class NodeManager {
     noStroke();
     let lastx = null;
     let lasty = null;
+    if(this.Nodes.length == 0){
+      return
+    }
+    if(this.filledShape){
+      beginShape();
+    }
+
     for (let i = 0; i < this.Nodes.length; i++) {
       const item = this.Nodes[i];
       noStroke();
       fill(100, 200, 255);
+      if(this.filledShape){
+        vertex(nodeManager.Nodes[i].x, nodeManager.Nodes[i].y);
+      }
 
       if(item.selected){
         // strokeWeight(20);
         fill(255, 0, 0);
         circle(item.x, item.y, 20);
-
       } else {
         circle(item.x, item.y, 15);
       }
+      fill(100, 200, 255);
       stroke('white');
       strokeWeight(5);
       if (lastx) {
@@ -120,6 +136,9 @@ class NodeManager {
       }
       lastx = item.x;
       lasty = item.y;
+    }
+    if(this.filledShape){
+      endShape(CLOSE);
     }
   }
 
