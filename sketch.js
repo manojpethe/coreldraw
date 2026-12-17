@@ -144,6 +144,16 @@ class NodeManager {
     return nodes;
   }
 
+  deleteSelectedNodes(){
+    const selectedNodes = this.getSelectedNodebyIndex();
+    console.log("deleting nodes:",selectedNodes);
+    if(selectedNodes.length){
+      for( let i of selectedNodes.toReversed()){
+        this.Nodes.splice(i,1)
+      }
+    }
+  }
+
 }
 
 
