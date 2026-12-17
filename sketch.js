@@ -11,26 +11,26 @@ function draw() {
   fill(100, 200, 255);
   noStroke();
   // circle(mouseX, mouseY, 10);
-  usrClick.drawNodes();
+  nodeManager.drawNodes();
   // stroke('white');
   // strokeWeight(5);
   // line(30, 20, 85, 75);
 }
 
 function mouseClicked() {
-  console.log(usrClick.mode)
-  switch (usrClick.mode) {
+  console.log("selected Mode:",nodeManager.mode)
+  switch (nodeManager.mode) {
   case 0:
     console.log("Idle mode");
-    console.info(usrClick.mouseClickNodes)
+    console.info(nodeManager.Nodes)
     break;
   case 1:
     console.log("Add Node");
-    usrClick.addNode([mouseX, mouseY])
+    nodeManager.addNode([mouseX, mouseY])
     break;
   case 2:
     console.log("Select Node");
-    usrClick.selectNode()
+    nodeManager.selectNode()
     break;
   default:
     // Optional: Code executed if no cases match
@@ -51,9 +51,9 @@ function mouseDragged() {
   mouseTracker.startDrag(mouseX, mouseY);
 }
 
-class UserClick {
+class NodeManager {
   mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
-  mouseClickNodes = [];
+  Nodes = [];
 
   toggelCapture() {
     this.mode = this.mode ? 0 : 1;
@@ -64,7 +64,7 @@ class UserClick {
   }
 
   clearPoints() {
-    this.mouseClickNodes =[];
+    this.Nodes =[];
   }
 
   addNode() {
@@ -75,8 +75,8 @@ class UserClick {
       return;
     }
     const newNode = { x: mouseX, y: mouseY, selected: false }
-    this.mouseClickNodes.push(newNode);
-    console.log(this.mouseClickNodes)
+    this.Nodes.push(newNode);
+    console.log(this.Nodes)
   }
 
   selectNode() {
@@ -85,7 +85,7 @@ class UserClick {
       return;
     }
     let selectedNodeIndex = null;
-    const nodeIndex = this.mouseClickNodes.filter((item, index) => { 
+    const nodeIndex = this.Nodes.filter((item, index) => { 
       if( item.x + diff >= mouseX && item.x - diff <= mouseX && item.y + diff > mouseY && item.y - diff < mouseY ){
         console.log(index);
         selectedNodeIndex = index
@@ -94,7 +94,7 @@ class UserClick {
     } )
     console.log("identified node ",selectedNodeIndex)
     if(selectedNodeIndex != null){
-      this.mouseClickNodes[selectedNodeIndex].selected = this.mouseClickNodes[selectedNodeIndex].selected ? false : true; 
+      this.Nodes[selectedNodeIndex].selected = this.Nodes[selectedNodeIndex].selected ? false : true; 
     }
   }
 
@@ -103,8 +103,8 @@ class UserClick {
     noStroke();
     let lastx = null;
     let lasty = null;
-    for (let i = 0; i < this.mouseClickNodes.length; i++) {
-      const item = this.mouseClickNodes[i];
+    for (let i = 0; i < this.Nodes.length; i++) {
+      const item = this.Nodes[i];
       noStroke();
       fill(100, 200, 255);
 
@@ -124,6 +124,29 @@ class UserClick {
       lastx = item.x;
       lasty = item.y;
     }
+  }
+
+  moveSelectedNodes(xy){
+    const nodes = this.getSelectedNodebyIndex();
+    if(nodes.length){
+      console.log(nodes)
+      for( const i of nodes){
+        // console.log(i)
+        console.log(this.Nodes[i])
+        this.Nodes[i].x = this.Nodes[i].x + xy.diffX;
+        this.Nodes[i].y = this.Nodes[i].y + xy.diffY;
+      }
+    }
+  }
+
+  getSelectedNodebyIndex(){
+    let nodes = []
+    this.Nodes.forEach((element, index) => {
+      if(element.selected == true){
+        nodes.push(index)
+      }
+    });
+    return nodes;
   }
 
 }
@@ -175,5 +198,9 @@ function isMouseOnCanvas() {
   return true;
 }
 
-const usrClick = new UserClick();
-const mouseTracker = new MouseTracker(console.log)
+const nodeManager = new NodeManager();
+const mouseTracker = new MouseTracker(simpleCallback);
+
+function simpleCallback(data){
+  nodeManager.moveSelectedNodes(data)
+}
