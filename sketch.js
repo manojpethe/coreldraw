@@ -42,8 +42,8 @@ function mousePressed(){
 }
 
 function mouseReleased() {
-  if (isMouseOnCanvas() && mouseTracker.endDrag(mouseX,mouseY) ){
-    console.log(mouseTracker.getDiff())
+  if (isMouseOnCanvas() ){
+    mouseTracker.resetXY()
   }
 }
 
@@ -76,7 +76,6 @@ class NodeManager {
     }
     const newNode = { x: mouseX, y: mouseY, selected: false }
     this.Nodes.push(newNode);
-    console.log(this.Nodes)
   }
 
   selectNode() {
@@ -87,12 +86,10 @@ class NodeManager {
     let selectedNodeIndex = null;
     const nodeIndex = this.Nodes.filter((item, index) => { 
       if( item.x + diff >= mouseX && item.x - diff <= mouseX && item.y + diff > mouseY && item.y - diff < mouseY ){
-        console.log(index);
         selectedNodeIndex = index
         return index
       }
     } )
-    console.log("identified node ",selectedNodeIndex)
     if(selectedNodeIndex != null){
       this.Nodes[selectedNodeIndex].selected = this.Nodes[selectedNodeIndex].selected ? false : true; 
     }
@@ -129,10 +126,8 @@ class NodeManager {
   moveSelectedNodes(xy){
     const nodes = this.getSelectedNodebyIndex();
     if(nodes.length){
-      console.log(nodes)
+      console.log("moving nodes:",nodes)
       for( const i of nodes){
-        // console.log(i)
-        console.log(this.Nodes[i])
         this.Nodes[i].x = this.Nodes[i].x + xy.diffX;
         this.Nodes[i].y = this.Nodes[i].y + xy.diffY;
       }
@@ -164,6 +159,13 @@ class MouseTracker {
     this.callbackFunc = callbackFunc
   }
 
+  resetXY(){
+    this.startX = 0;
+    this.startY = 0;
+    this.endX = 0;
+    this.endY = 0;
+  }
+
   setXY(x,y){
     // call this method on mousePressed
     this.startX = x;
@@ -172,7 +174,13 @@ class MouseTracker {
 
   startDrag(x,y){
     // call this method on mouseDragged
-    this.drag = true;
+    if(this.startX != 0 && this.endY !=0){
+      this.startX = this.endX;
+      this.startY = this.endY;
+    }
+    this.endX = x;
+    this.endY = y;
+    this.callbackFunc(this.getDiff())
   }
 
   endDrag(x,y){
@@ -181,8 +189,6 @@ class MouseTracker {
       this.drag = false;
       this.endX = x;
       this.endY = y;
-      // console.log("Drag Diff", this.startX, this.startY, this.endX, this.endY);
-      this.callbackFunc(this.getDiff())
     }
   }
 
@@ -199,8 +205,8 @@ function isMouseOnCanvas() {
 }
 
 const nodeManager = new NodeManager();
-const mouseTracker = new MouseTracker(simpleCallback);
+const mouseTracker = new MouseTracker(moveSelectedNodesCallback);
 
-function simpleCallback(data){
+function moveSelectedNodesCallback(data){
   nodeManager.moveSelectedNodes(data)
 }
