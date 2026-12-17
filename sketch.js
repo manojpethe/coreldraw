@@ -38,17 +38,17 @@ function mouseClicked() {
 }
 
 function mousePressed(){
-  console.log("mouse Pressed", mouseX, mouseY);
-
+  mouseTracker.setXY(mouseX,mouseY);
 }
 
 function mouseReleased() {
-  console.log("mouse Released", mouseX, mouseY);
-
+  if (isMouseOnCanvas() && mouseTracker.endDrag(mouseX,mouseY) ){
+    console.log(mouseTracker.getDiff())
+  }
 }
 
 function mouseDragged() {
-  console.log("mouse Dragged", mouseX, mouseY);
+  mouseTracker.startDrag(mouseX, mouseY);
 }
 
 class UserClick {
@@ -71,7 +71,7 @@ class UserClick {
     if (this.mode != 1) {
       return;
     }
-    if (!isClickOnCanvas()) {
+    if (!isMouseOnCanvas()) {
       return;
     }
     const newNode = { x: mouseX, y: mouseY, selected: false }
@@ -81,7 +81,7 @@ class UserClick {
 
   selectNode() {
     const diff = 20;
-    if (!isClickOnCanvas()) {
+    if (!isMouseOnCanvas()) {
       return;
     }
     let selectedNodeIndex = null;
@@ -128,13 +128,52 @@ class UserClick {
 
 }
 
-function isClickOnCanvas() {
-  console.log(mouseX, mouseY)
+
+class MouseTracker { 
+  drag = false;
+  startX = 0;
+  startY = 0;
+  endX = 0;
+  endY = 0;
+  callbackFunc = null;
+
+  constructor(callbackFunc) {
+    this.callbackFunc = callbackFunc
+  }
+
+  setXY(x,y){
+    // call this method on mousePressed
+    this.startX = x;
+    this.startY = y;
+  }
+
+  startDrag(x,y){
+    // call this method on mouseDragged
+    this.drag = true;
+  }
+
+  endDrag(x,y){
+    // call this method on mouseReleased 
+    if(this.drag){
+      this.drag = false;
+      this.endX = x;
+      this.endY = y;
+      // console.log("Drag Diff", this.startX, this.startY, this.endX, this.endY);
+      this.callbackFunc(this.getDiff())
+    }
+  }
+
+  getDiff(){
+    return({diffX: (this.endX - this.startX), diffY: (this.endY - this.startY) })
+  }
+}
+
+function isMouseOnCanvas() {
   if (canvasSetup.width < mouseX || canvasSetup.height < mouseY) {
-    console.log(false)
     return false;
   }
   return true;
 }
 
 const usrClick = new UserClick();
+const mouseTracker = new MouseTracker(console.log)
