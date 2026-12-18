@@ -52,6 +52,11 @@ function mouseDragged() {
   mouseTracker.startDrag(mouseX, mouseY);
 }
 
+class ObjectManager{
+
+
+}
+
 class NodeManager {
   mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
   Nodes = [];
@@ -171,6 +176,18 @@ class NodeManager {
         this.Nodes.splice(i,1)
       }
     }
+  }
+
+  selectAllNodes(){
+    this.Nodes.forEach(item=>{
+      item.selected = true
+    })
+  }
+
+  UnSelectAllNodes(){
+    this.Nodes.forEach(item=>{
+      item.selected = false
+    })
   }
 
 }
