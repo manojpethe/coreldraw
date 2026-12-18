@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <style>
+  .btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.25rem;
+  border-radius: 1rem;
+  height: 3rem;
+  font-size: 1rem;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+  </style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>p5.js Sketch</title>
@@ -9,13 +24,30 @@
 </head>
 <body style="padding: 0px; margin: 0px; background-color: gray;">
   <main id="canvas-holder"></main>
-  <button style="background-color: green; border-radius: 1rem; height: 3rem; font-size: 1rem;" onclick="polyMgr.toggelCapture()">Add Nodes</button>
-  <button style="background-color: white; border-radius: 1rem; height: 3rem; font-size: 1rem;" onclick="polyMgr.clearPoints()">Clear Points</button>
-  <button style="background-color: brown; color:white; border-radius: 1rem; height: 3rem; font-size: 1rem;" onclick="polyMgr.toggleSelectNode()">Select Node</button>
-  <button style="background-color: purple; color:white; border-radius: 1rem; height: 3rem; font-size: 1rem;" onclick="polyMgr.deleteSelectedNodes()">Delete Nodes</button>
-  <button style="background-color: darkred; color:white; border-radius: 1rem; height: 3rem; font-size: 1rem;" onclick="polyMgr.toggleFilledShape()">Filled Shape</button>
-  <button style="background-color: black; color:white; border-radius: 1rem; height: 3rem; font-size: 1rem;" onclick="polyMgr.UnSelectAllNodes()">Unselect Nodes</button>
-  <button style="background-color: white; color:black; border-radius: 1rem; height: 3rem; font-size: 1rem;" onclick="polyMgr.selectAllNodes()">Select All Nodes</button>
+  <div>
+  <button class="btn-pill" style="background-color: green; " onclick="objMgr.add('polyline')">Add Shape (Polyline)</button>
+  <button class="btn-pill" style="background-color: rgb(243, 215, 133); " onclick="objMgr.add('circle')">Add Circle</button>
+  </div>
+  <div>
+    <!-- <label style="background-color: white; " for="pet-select">Select Object</label> -->
+    <select onchange="objMgr.setSelectedObjectIndex(this.value)" class="btn-pill" name="pets" id="pet-select">
+      <option value="" disabled selected>--Select Object Index--</option>
+      <option value="0">First</option>
+      <option value="1">Second</option>
+      <option value="2">Third</option>
+      <option value="3">Fourth</option>
+      <option value="4">Fifth</option>
+    </select>
+  </div>
+  <div>
+  <button style="background-color: green;" class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Add Nodes</button>
+  <button class="btn-pill" style="background-color: white;"  onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].clearPoints()">Clear </button>
+  <button class="btn-pill" style="background-color: brown; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleSelectNode()">Select</button>
+  <button class="btn-pill" style="background-color: purple; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].deleteSelectedNodes()">Delete</button>
+  <button class="btn-pill" style="background-color: darkred; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleFilledShape()">Filled Shape</button>
+  <button class="btn-pill" style="background-color: black; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect</button>
+  <button class="btn-pill" style="background-color: white; color:black;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select All</button>
+  </div>
   <script src="sketch.js"></script>
 </body>
 </html>

@@ -11,23 +11,23 @@ function draw() {
   fill(100, 200, 255);
   noStroke();
   frameRate(10);
-  polyMgr.draw();
+  objMgr.draw();
 }
 
 function mouseClicked() {
-  console.log("selected Mode:",polyMgr.mode)
-  switch (polyMgr.mode) {
+  console.log("selected Mode:",objMgr.Store[objMgr.getSelectedObjectIndex()]?.mode || 0)
+  switch (objMgr.Store[objMgr.getSelectedObjectIndex()]?.mode || 0) {
   case 0:
     console.log("Idle mode");
-    console.info(polyMgr.Nodes)
+    console.info(objMgr.Store)
     break;
   case 1:
     console.log("Add Node");
-    polyMgr.addNode([mouseX, mouseY])
+    objMgr.Store[objMgr.getSelectedObjectIndex()].addNode([mouseX, mouseY])
     break;
   case 2:
     console.log("Select Node");
-    polyMgr.selectNode()
+    objMgr.Store[objMgr.getSelectedObjectIndex()].selectNode()
     break;
   default:
     // Optional: Code executed if no cases match
@@ -49,17 +49,33 @@ function mouseDragged() {
 }
 
 class ObjectManager{
-  Store = []
-  add(typeOfObject){
-    switch (key) {
-      case value:
-        
+  selectedObjectIndex = null;
+  Store = [];
+  add(objectType){
+    switch (objectType) {
+      case "polyline":
+        console.log("adding type:", objectType);
+        const polyMgr = new PolylineManager();
+        this.Store.push(polyMgr);
         break;
-    
+      case "circle":
+        console.log("adding type:", objectType);
+        const circle = new CircleManager();
+        this.Store.push(circle);
+        break;
       default:
         break;
     }
 
+  }
+
+  setSelectedObjectIndex(num){
+    console.log("setting Object Index:", num)
+    this.selectedObjectIndex = num
+  }
+
+  getSelectedObjectIndex(num){
+    return this.selectedObjectIndex
   }
 
   select(){
@@ -71,7 +87,7 @@ class ObjectManager{
   }
 
   draw(){
-
+    this.Store.forEach(item => item.draw())
   }
 
 }
@@ -80,9 +96,11 @@ class PolylineManager {
   mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
   Nodes = [];
   filledShape = false;
+  objectType = "polyline"
 
-  toggelCapture() {
+  toggleCapture() {
     this.mode = this.mode ? 0 : 1;
+    return this.mode;
   }
 
   toggleSelectNode(){
@@ -106,6 +124,7 @@ class PolylineManager {
     }
     const newNode = { x: mouseX, y: mouseY, selected: false }
     this.Nodes.push(newNode);
+    console.log(this.Nodes)
   }
 
   selectNode() {
@@ -142,7 +161,7 @@ class PolylineManager {
       noStroke();
       fill(100, 200, 255);
       if(this.filledShape){
-        vertex(polyMgr.Nodes[i].x, polyMgr.Nodes[i].y);
+        vertex(this.Nodes[i].x, this.Nodes[i].y);
       }
 
       if(item.selected){
@@ -211,6 +230,133 @@ class PolylineManager {
 
 }
 
+class CircleManager{
+ mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
+  Nodes = [];
+  filledShape = false;
+  objectType = "circle"
+
+  toggleCapture() {
+    this.mode = this.mode ? 0 : 1;
+    return this.mode;
+  }
+
+  toggleSelectNode(){
+    this.mode = this.mode == 2 ? 0 : 2;
+  }
+
+  toggleFilledShape(){
+    this.filledShape = !this.filledShape;
+  }
+
+  clearPoints() {
+    this.Nodes =[];
+  }
+
+  addNode() {
+    if (this.mode != 1) {
+      return;
+    }
+    if (!isMouseOnCanvas()) {
+      return;
+    }
+    const newNode = { x: mouseX, y: mouseY, width: 50, selected: false }
+    this.Nodes.push(newNode);
+    // console.log(this.Nodes)
+  }
+
+  selectNode() {
+    const diff = 20;
+    if (!isMouseOnCanvas()) {
+      return;
+    }
+    let selectedNodeIndex = null;
+    const nodeIndex = this.Nodes.filter((item, index) => { 
+      if( item.x + diff >= mouseX && item.x - diff <= mouseX && item.y + diff > mouseY && item.y - diff < mouseY ){
+        selectedNodeIndex = index
+        return index
+      }
+    } )
+    if(selectedNodeIndex != null){
+      this.Nodes[selectedNodeIndex].selected = this.Nodes[selectedNodeIndex].selected ? false : true; 
+    }
+  }
+
+  draw() {
+    fill(100, 200, 255);
+    noStroke();
+    let lastx = null;
+    let lasty = null;
+    if(this.Nodes.length == 0){
+      return
+    }
+    if(this.filledShape){
+      beginShape();
+    }
+
+    for (let i = 0; i < this.Nodes.length; i++) {
+      const item = this.Nodes[i];
+      noStroke();
+      fill(100, 200, 255);
+
+      if(item.selected){
+        // strokeWeight(20);
+        fill(255, 0, 0);
+        circle(item.x, item.y, 20);
+      } else {
+        circle(item.x, item.y, 15);
+      }
+      fill(100, 200, 255);
+      stroke('white');
+      strokeWeight(5);
+      circle(item.x, item.y, item.width);
+    }
+
+  }
+
+  moveSelectedNodes(xy){
+    const nodes = this.getSelectedNodebyIndex();
+    if(nodes.length){
+      console.log("moving nodes:",nodes)
+      for( const i of nodes){
+        this.Nodes[i].x = this.Nodes[i].x + xy.diffX;
+        this.Nodes[i].y = this.Nodes[i].y + xy.diffY;
+      }
+    }
+  }
+
+  getSelectedNodebyIndex(){
+    let nodes = []
+    this.Nodes.forEach((element, index) => {
+      if(element.selected == true){
+        nodes.push(index)
+      }
+    });
+    return nodes;
+  }
+
+  deleteSelectedNodes(){
+    const selectedNodes = this.getSelectedNodebyIndex();
+    console.log("deleting nodes:",selectedNodes);
+    if(selectedNodes.length){
+      for( let i of selectedNodes.toReversed()){
+        this.Nodes.splice(i,1)
+      }
+    }
+  }
+
+  selectAllNodes(){
+    this.Nodes.forEach(item=>{
+      item.selected = true
+    })
+  }
+
+  UnSelectAllNodes(){
+    this.Nodes.forEach(item=>{
+      item.selected = false
+    })
+  } 
+}
 
 class MouseTracker { 
   drag = false;
@@ -269,9 +415,14 @@ function isMouseOnCanvas() {
   return true;
 }
 
-const polyMgr = new PolylineManager();
+// const polyMgr = new PolylineManager();
 const mouseTracker = new MouseTracker(moveSelectedNodesCallback);
 
+const objMgr = new ObjectManager();
+
 function moveSelectedNodesCallback(data){
-  polyMgr.moveSelectedNodes(data)
+  if(!objMgr.getSelectedObjectIndex()){
+    return
+  }
+  objMgr.Store[objMgr.getSelectedObjectIndex()].moveSelectedNodes(data)
 }
