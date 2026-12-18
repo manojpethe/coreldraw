@@ -11,27 +11,23 @@ function draw() {
   fill(100, 200, 255);
   noStroke();
   frameRate(10);
-  // circle(mouseX, mouseY, 10);
-  nodeManager.drawNodes();
-  // stroke('white');
-  // strokeWeight(5);
-  // line(30, 20, 85, 75);
+  polyMgr.draw();
 }
 
 function mouseClicked() {
-  console.log("selected Mode:",nodeManager.mode)
-  switch (nodeManager.mode) {
+  console.log("selected Mode:",polyMgr.mode)
+  switch (polyMgr.mode) {
   case 0:
     console.log("Idle mode");
-    console.info(nodeManager.Nodes)
+    console.info(polyMgr.Nodes)
     break;
   case 1:
     console.log("Add Node");
-    nodeManager.addNode([mouseX, mouseY])
+    polyMgr.addNode([mouseX, mouseY])
     break;
   case 2:
     console.log("Select Node");
-    nodeManager.selectNode()
+    polyMgr.selectNode()
     break;
   default:
     // Optional: Code executed if no cases match
@@ -53,11 +49,34 @@ function mouseDragged() {
 }
 
 class ObjectManager{
+  Store = []
+  add(typeOfObject){
+    switch (key) {
+      case value:
+        
+        break;
+    
+      default:
+        break;
+    }
 
+  }
+
+  select(){
+
+  }
+
+  remove(){
+
+  }
+
+  draw(){
+
+  }
 
 }
 
-class NodeManager {
+class PolylineManager {
   mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
   Nodes = [];
   filledShape = false;
@@ -106,7 +125,7 @@ class NodeManager {
     }
   }
 
-  drawNodes() {
+  draw() {
     fill(100, 200, 255);
     noStroke();
     let lastx = null;
@@ -123,7 +142,7 @@ class NodeManager {
       noStroke();
       fill(100, 200, 255);
       if(this.filledShape){
-        vertex(nodeManager.Nodes[i].x, nodeManager.Nodes[i].y);
+        vertex(polyMgr.Nodes[i].x, polyMgr.Nodes[i].y);
       }
 
       if(item.selected){
@@ -250,9 +269,9 @@ function isMouseOnCanvas() {
   return true;
 }
 
-const nodeManager = new NodeManager();
+const polyMgr = new PolylineManager();
 const mouseTracker = new MouseTracker(moveSelectedNodesCallback);
 
 function moveSelectedNodesCallback(data){
-  nodeManager.moveSelectedNodes(data)
+  polyMgr.moveSelectedNodes(data)
 }
