@@ -11,23 +11,23 @@ function draw() {
   fill(100, 200, 255);
   noStroke();
   frameRate(10);
-  polyMgr.draw();
+  objMgr.draw();
 }
 
 function mouseClicked() {
-  console.log("selected Mode:",polyMgr.mode)
-  switch (polyMgr.mode) {
+  console.log("selected Mode:",objMgr.Store[objMgr.getSelectedObjectIndex()]?.mode || 0)
+  switch (objMgr.Store[objMgr.getSelectedObjectIndex()]?.mode || 0) {
   case 0:
     console.log("Idle mode");
-    console.info(polyMgr.Nodes)
+    console.info(objMgr.Store)
     break;
   case 1:
     console.log("Add Node");
-    polyMgr.addNode([mouseX, mouseY])
+    objMgr.Store[objMgr.getSelectedObjectIndex()].addNode([mouseX, mouseY])
     break;
   case 2:
     console.log("Select Node");
-    polyMgr.selectNode()
+    objMgr.Store[objMgr.getSelectedObjectIndex()].selectNode()
     break;
   default:
     // Optional: Code executed if no cases match
@@ -49,17 +49,29 @@ function mouseDragged() {
 }
 
 class ObjectManager{
-  Store = []
-  add(typeOfObject){
-    switch (key) {
-      case value:
-        
+  selectedObjectIndex = null;
+  Store = [];
+  add(objectType){
+    switch (objectType) {
+      case "polyline":
+        console.log("adding type:", objectType);
+        const polyMgr = new PolylineManager();
+        this.Store.push(polyMgr);
         break;
     
       default:
         break;
     }
 
+  }
+
+  setSelectedObjectIndex(num){
+    console.log("setting Object Index:", num)
+    this.selectedObjectIndex = num
+  }
+
+  getSelectedObjectIndex(num){
+    return this.selectedObjectIndex
   }
 
   select(){
@@ -71,7 +83,7 @@ class ObjectManager{
   }
 
   draw(){
-
+    this.Store.forEach(item => item.draw())
   }
 
 }
@@ -80,9 +92,11 @@ class PolylineManager {
   mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
   Nodes = [];
   filledShape = false;
+  objectType = "polyline"
 
   toggelCapture() {
     this.mode = this.mode ? 0 : 1;
+    return this.mode;
   }
 
   toggleSelectNode(){
@@ -106,6 +120,7 @@ class PolylineManager {
     }
     const newNode = { x: mouseX, y: mouseY, selected: false }
     this.Nodes.push(newNode);
+    console.log(this.Nodes)
   }
 
   selectNode() {
@@ -142,7 +157,7 @@ class PolylineManager {
       noStroke();
       fill(100, 200, 255);
       if(this.filledShape){
-        vertex(polyMgr.Nodes[i].x, polyMgr.Nodes[i].y);
+        vertex(this.Nodes[i].x, this.Nodes[i].y);
       }
 
       if(item.selected){
@@ -269,9 +284,11 @@ function isMouseOnCanvas() {
   return true;
 }
 
-const polyMgr = new PolylineManager();
+// const polyMgr = new PolylineManager();
 const mouseTracker = new MouseTracker(moveSelectedNodesCallback);
 
+const objMgr = new ObjectManager();
+
 function moveSelectedNodesCallback(data){
-  polyMgr.moveSelectedNodes(data)
+  objMgr.Store[objMgr.getSelectedObjectIndex()].moveSelectedNodes(data)
 }
