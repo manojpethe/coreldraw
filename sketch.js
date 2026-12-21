@@ -7,8 +7,7 @@ function setup() {
 }
 
 function draw() {
-  background(30);
-  fill(100, 200, 255);
+  background('white');
   noStroke();
   frameRate(10);
   objMgr.draw();
@@ -288,7 +287,8 @@ class CircleManager{
   }
 
   draw() {
-    fill(100, 200, 255);
+    // fill(100, 200, 255);
+    noFill();
     noStroke();
     let lastx = null;
     let lasty = null;
@@ -302,11 +302,14 @@ class CircleManager{
     for (let i = 0; i < this.Nodes.length; i++) {
       const item = this.Nodes[i];
       noStroke();
-      fill(this.fillColor);
+      if(this.filledShape){
+        fill(this.fillColor);
+      }
       stroke('gray');
       strokeWeight(2);
       circle(item.x, item.y, item.width);
       drawNode(item.x, item.y, item.selected);
+      noFill();
     }
 
   }
@@ -431,11 +434,14 @@ function drawNode(x, y, ifSelected){
   const midPoint = nodewidth / 2;
   strokeWeight(1);
   if(ifSelected){
-    fill(255, 0, 0); // red
+    fill("red");
   } else {
-    fill(255,255,255); // white
+    fill("gray");
   }
   square(x-midPoint, y - midPoint, nodewidth)
+  noStroke();
+  noFill();
+  strokeWeight(0);
 }
 
 function selectColor(color){
