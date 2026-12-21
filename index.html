@@ -4,6 +4,7 @@
   <style>
   .btn-pill {
   display: inline-flex;
+  margin-left: 2px;
   align-items: center;
   justify-content: center;
   padding: 0 1.25rem;
@@ -27,6 +28,7 @@
   <div>
   <button class="btn-pill" style="background-color: green; " onclick="objMgr.add('polyline')">Add Shape (Polyline)</button>
   <button class="btn-pill" style="background-color: rgb(243, 215, 133); " onclick="objMgr.add('circle')">Add Circle</button>
+  <button class="btn-pill" style="background-color: rgb(85, 81, 70); " onclick="objMgr.remove()">Remove Object</button>
   </div>
   <div>
     <!-- <label style="background-color: white; " for="pet-select">Select Object</label> -->
@@ -39,7 +41,7 @@
       <option value="4">Fifth</option>
     </select>
   </div>
-  <div>
+  <div style="display:flex">
   <button style="background-color: green;" class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Add Nodes</button>
   <button class="btn-pill" style="background-color: white;"  onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].clearPoints()">Clear </button>
   <button class="btn-pill" style="background-color: brown; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleSelectNode()">Select</button>
@@ -47,7 +49,8 @@
   <button class="btn-pill" style="background-color: darkred; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleFilledShape()">Filled Shape</button>
   <button class="btn-pill" style="background-color: black; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect</button>
   <button class="btn-pill" style="background-color: white; color:black;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select All</button>
-  </div>
+  <div class="btn-pill" style="background-color: white; color:black;"><input onchange="selectColor(this.value)" type="color" id="foreground" name="foreground" value="#e66465" /><label  for="foreground">&nbsp; Pick color</label></div>
+</div>
   <script src="sketch.js"></script>
 </body>
 </html>

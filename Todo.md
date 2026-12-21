@@ -1,0 +1,8 @@
+21 December 2026
+
+1. Convert nodes to small squares with white border - done
+2. update border/ stroke to small, try 2 - done
+3. create a drop down for stroke width 1-10
+4. add a button that will delete the selected layer - done
+5. selecting a color should update object color right away - done
+6. make the circle resizable 

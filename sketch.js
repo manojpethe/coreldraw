@@ -1,4 +1,4 @@
-const canvasSetup = { width: 1000, height: 600 }
+const canvasSetup = { width: 1000, height: 600, selectedColor:"green" }
 
 function setup() {
   const canvas = createCanvas(canvasSetup.width, canvasSetup.height);
@@ -83,6 +83,11 @@ class ObjectManager{
   }
 
   remove(){
+    if(this.getSelectedObjectIndex == null){
+      console.log("select the layer");
+      return
+    }
+    this.Store.splice((this.getSelectedObjectIndex),1);
 
   }
 
@@ -97,6 +102,7 @@ class PolylineManager {
   Nodes = [];
   filledShape = false;
   objectType = "polyline"
+  fillColor = null
 
   toggleCapture() {
     this.mode = this.mode ? 0 : 1;
@@ -109,6 +115,7 @@ class PolylineManager {
 
   toggleFilledShape(){
     this.filledShape = !this.filledShape;
+    this.fillColor = canvasSetup.selectedColor;
   }
 
   clearPoints() {
@@ -159,21 +166,18 @@ class PolylineManager {
     for (let i = 0; i < this.Nodes.length; i++) {
       const item = this.Nodes[i];
       noStroke();
-      fill(100, 200, 255);
+      // fill(100, 200, 255);
+      fill(this.fillColor);
       if(this.filledShape){
         vertex(this.Nodes[i].x, this.Nodes[i].y);
       }
 
-      if(item.selected){
-        // strokeWeight(20);
-        fill(255, 0, 0);
-        circle(item.x, item.y, 20);
-      } else {
-        circle(item.x, item.y, 15);
-      }
-      fill(100, 200, 255);
-      stroke('white');
-      strokeWeight(5);
+      drawNode(item.x,item.y,item.selected);
+      fill(this.fillColor);
+      // color of the line connecting the nodes
+      stroke('gray');
+      strokeWeight(2);
+      // ------
       if (lastx) {
         line(item.x, item.y, lastx, lasty);
       }
@@ -235,6 +239,7 @@ class CircleManager{
   Nodes = [];
   filledShape = false;
   objectType = "circle"
+  fillColor = null;
 
   toggleCapture() {
     this.mode = this.mode ? 0 : 1;
@@ -297,19 +302,11 @@ class CircleManager{
     for (let i = 0; i < this.Nodes.length; i++) {
       const item = this.Nodes[i];
       noStroke();
-      fill(100, 200, 255);
-
-      if(item.selected){
-        // strokeWeight(20);
-        fill(255, 0, 0);
-        circle(item.x, item.y, 20);
-      } else {
-        circle(item.x, item.y, 15);
-      }
-      fill(100, 200, 255);
-      stroke('white');
-      strokeWeight(5);
+      fill(this.fillColor);
+      stroke('gray');
+      strokeWeight(2);
       circle(item.x, item.y, item.width);
+      drawNode(item.x, item.y, item.selected);
     }
 
   }
@@ -425,4 +422,23 @@ function moveSelectedNodesCallback(data){
     return
   }
   objMgr.Store[objMgr.getSelectedObjectIndex()].moveSelectedNodes(data)
+}
+
+// generic functions
+
+function drawNode(x, y, ifSelected){
+  const nodewidth = 10;
+  const midPoint = nodewidth / 2;
+  strokeWeight(1);
+  if(ifSelected){
+    fill(255, 0, 0); // red
+  } else {
+    fill(255,255,255); // white
+  }
+  square(x-midPoint, y - midPoint, nodewidth)
+}
+
+function selectColor(color){
+  canvasSetup.selectedColor = color;
+  objMgr.Store[objMgr.getSelectedObjectIndex()].fillColor = color;
 }
