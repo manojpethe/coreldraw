@@ -4,12 +4,12 @@
   <style>
   .btn-pill {
   display: inline-flex;
-  margin-left: 2px;
+  margin: 3px;
   align-items: center;
   justify-content: center;
   padding: 0 1.25rem;
-  border-radius: 1rem;
-  height: 3rem;
+  border-radius: 0.5rem;
+  height: 2.5rem;
   font-size: 1rem;
   line-height: 1;
   border: 1px solid transparent;
@@ -25,21 +25,12 @@
 </head>
 <body style="padding: 0px; margin: 0px; background-color: gray;">
   <main id="canvas-holder"></main>
-  <div>
+  <div style="display:flex">
+  <select onchange="objMgr.setSelectedObjectIndex(this.value);" class="btn-pill" id="selectObj">
+  </select>
   <button class="btn-pill" style="background-color: green; " onclick="objMgr.add('polyline')">Add Shape (Polyline)</button>
   <button class="btn-pill" style="background-color: rgb(243, 215, 133); " onclick="objMgr.add('circle')">Add Circle</button>
   <button class="btn-pill" style="background-color: rgb(85, 81, 70); " onclick="objMgr.remove()">Remove Object</button>
-  </div>
-  <div>
-    <!-- <label style="background-color: white; " for="pet-select">Select Object</label> -->
-    <select onchange="objMgr.setSelectedObjectIndex(this.value)" class="btn-pill" name="pets" id="pet-select">
-      <option value="" disabled selected>--Select Object Index--</option>
-      <option value="0">First</option>
-      <option value="1">Second</option>
-      <option value="2">Third</option>
-      <option value="3">Fourth</option>
-      <option value="4">Fifth</option>
-    </select>
   </div>
   <div style="display:flex">
   <button style="background-color: green;" class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Add Nodes</button>
@@ -50,7 +41,59 @@
   <button class="btn-pill" style="background-color: black; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect</button>
   <button class="btn-pill" style="background-color: white; color:black;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select All</button>
   <div class="btn-pill" style="background-color: white; color:black;"><input onchange="selectColor(this.value)" type="color" id="foreground" name="foreground" value="#e66465" /><label  for="foreground">&nbsp; Pick color</label></div>
+
+</div>
+<div style="display:flex">
+    <div class="btn-pill" style="background-color: white; color:black;">
+    <label for="width">Width</label>
+    <input type="range" id="width" min="0" max="200" list="width" onchange="console.log(this.value)">
+    <datalist id="width">
+      <option value="0"></option>
+      <option value="25" selected></option>
+      <option value="50"></option>
+      <option value="75"></option>
+      <option value="100"></option>
+      <option value="200"></option>
+    </datalist>
+  </div>
+      <div class="btn-pill" style="background-color: white; color:black;">
+    <label for="stroke">Stroke weight</label>
+    <input type="range" id="stroke" min="0" max="10" list="stroke" onchange="console.log(this.value)">
+    <datalist id="stroke">
+      <option value="0"></option>
+      <option value="1" selected></option>
+      <option value="2"></option>
+      <option value="5"></option>
+      <option value="7"></option>
+      <option value="10"></option>
+    </datalist>
+  </div>
 </div>
   <script src="sketch.js"></script>
 </body>
+
+<script>
+
+
+
+// const select = document.getElementById('selectObj');
+// console.log(select)
+// select.length = 0;
+setInterval(()=>{
+  populateDropdown()
+},2000);
+
+function populateDropdown(){
+  const select = document.getElementById('selectObj');
+  select.length = 0;
+  const initial = new Option("--Select Object--", "");
+  select.add(initial);
+  objMgr.Store.forEach((item,index)=>{
+    const newOption = new Option("Object "+ (index+1) + ' '+ (item.objectType), index, (index == objMgr.getSelectedObjectIndex()), (index == objMgr.getSelectedObjectIndex()));
+    select.add(newOption);
+  })
+}
+
+
+</script>
 </html>
