@@ -58,7 +58,7 @@
   </div>
   <div class="btn-pill" style="background-color: white; color:black;">
     <label for="stroke">Stroke weight</label>
-    <input type="range" id="stroke" min="0" max="10" list="stroke" onchange="console.log(this.value)">
+    <input type="range" id="stroke" min="0" max="50" list="stroke" onchange="setStroke(this.value)">
     <datalist id="stroke">
       <option value="0"></option>
       <option value="1" selected></option>

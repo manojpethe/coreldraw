@@ -102,6 +102,7 @@ class PolylineManager {
   filledShape = false;
   objectType = "polyline"
   fillColor = null
+  stroke = 1;
 
   toggleCapture() {
     this.mode = this.mode ? 0 : 1;
@@ -175,7 +176,7 @@ class PolylineManager {
       fill(this.fillColor);
       // color of the line connecting the nodes
       stroke('gray');
-      strokeWeight(2);
+      strokeWeight(this.stroke);
       // ------
       if (lastx) {
         line(item.x, item.y, lastx, lasty);
@@ -186,6 +187,10 @@ class PolylineManager {
     if(this.filledShape){
       endShape(CLOSE);
     }
+  }
+
+  setStroke(size){
+    this.stroke = size;
   }
 
   moveSelectedNodes(xy){
@@ -264,7 +269,7 @@ class CircleManager{
     if (!isMouseOnCanvas()) {
       return;
     }
-    const newNode = { x: mouseX, y: mouseY, width: 50, selected: false }
+    const newNode = { x: mouseX, y: mouseY, width: 50, stroke:1, selected: false }
     this.Nodes.push(newNode);
     // console.log(this.Nodes)
   }
@@ -306,7 +311,7 @@ class CircleManager{
         fill(this.fillColor);
       }
       stroke('gray');
-      strokeWeight(2);
+      strokeWeight(item.stroke);
       circle(item.x, item.y, item.width);
       drawNode(item.x, item.y, item.selected);
       noFill();
@@ -315,10 +320,18 @@ class CircleManager{
   }
 
   resize(width){
-    console.log("circle resize:",width)
+    // console.log("circle resize:",width)
     this.Nodes.forEach((element)=>{
       if(element.selected){
         element.width = width;
+      }
+    })
+  }
+
+  setStroke(size){
+    this.Nodes.forEach((element)=>{
+      if(element.selected){
+        element.stroke = size;
       }
     })
   }
@@ -461,4 +474,8 @@ function selectColor(color){
 
 function setWidth(width){
   objMgr.Store[objMgr.getSelectedObjectIndex()].resize(width);
+}
+
+function setStroke(size){
+  objMgr.Store[objMgr.getSelectedObjectIndex()].setStroke(size);
 }

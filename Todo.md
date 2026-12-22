@@ -6,3 +6,7 @@
 4. add a button that will delete the selected layer - done
 5. selecting a color should update object color right away - done
 6. make the circle resizable - done
+
+22 December 2026
+
+1. enable stroke width control and write updates to circle and pyly manager - done
