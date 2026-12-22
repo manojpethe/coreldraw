@@ -86,7 +86,7 @@ class ObjectManager{
       console.log("select the layer");
       return
     }
-    this.Store.splice((this.getSelectedObjectIndex),1);
+    this.Store.splice((this.getSelectedObjectIndex()),1);
 
   }
 
