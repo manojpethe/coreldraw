@@ -40,13 +40,13 @@
   <button class="btn-pill" style="background-color: darkred; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleFilledShape()">Filled Shape</button>
   <button class="btn-pill" style="background-color: black; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect</button>
   <button class="btn-pill" style="background-color: white; color:black;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select All</button>
-  <div class="btn-pill" style="background-color: white; color:black;"><input onchange="selectColor(this.value)" type="color" id="foreground" name="foreground" value="#e66465" /><label  for="foreground">&nbsp; Pick color</label></div>
+  
 
 </div>
 <div style="display:flex">
     <div class="btn-pill" style="background-color: white; color:black;">
     <label for="width">Width</label>
-    <input type="range" id="width" min="0" max="200" list="width" onchange="console.log(this.value)">
+    <input type="range" id="width" min="0" max="200" list="width" onchange="setWidth(this.value)">
     <datalist id="width">
       <option value="0"></option>
       <option value="25" selected></option>
@@ -56,7 +56,7 @@
       <option value="200"></option>
     </datalist>
   </div>
-      <div class="btn-pill" style="background-color: white; color:black;">
+  <div class="btn-pill" style="background-color: white; color:black;">
     <label for="stroke">Stroke weight</label>
     <input type="range" id="stroke" min="0" max="10" list="stroke" onchange="console.log(this.value)">
     <datalist id="stroke">
@@ -67,6 +67,10 @@
       <option value="7"></option>
       <option value="10"></option>
     </datalist>
+  </div>
+  <div class="btn-pill" style="background-color: white; color:black;">
+    <input onchange="selectColor(this.value)" type="color" id="foreground" name="foreground" value="green" />
+    <label  for="foreground">&nbsp; Pick color</label>
   </div>
 </div>
   <script src="sketch.js"></script>

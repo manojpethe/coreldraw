@@ -314,8 +314,18 @@ class CircleManager{
 
   }
 
+  resize(width){
+    console.log("circle resize:",width)
+    this.Nodes.forEach((element)=>{
+      if(element.selected){
+        element.width = width;
+      }
+    })
+  }
+
   moveSelectedNodes(xy){
     const nodes = this.getSelectedNodebyIndex();
+    console.log("xy move:",xy)
     if(nodes.length){
       console.log("moving nodes:",nodes)
       for( const i of nodes){
@@ -447,4 +457,8 @@ function drawNode(x, y, ifSelected){
 function selectColor(color){
   canvasSetup.selectedColor = color;
   objMgr.Store[objMgr.getSelectedObjectIndex()].fillColor = color;
+}
+
+function setWidth(width){
+  objMgr.Store[objMgr.getSelectedObjectIndex()].resize(width);
 }
