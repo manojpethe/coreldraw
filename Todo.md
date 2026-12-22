@@ -13,3 +13,5 @@
 2. add rectangle tool - done
 3. export the drawing to svg file
 4. add ellipse tool
+
+bug identified: drag starts even if you click outside canvas. - fixed

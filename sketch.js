@@ -44,6 +44,9 @@ function mouseReleased() {
 }
 
 function mouseDragged() {
+  if(!isMouseOnCanvas()){
+    return
+  }
   mouseTracker.startDrag(mouseX, mouseY);
 }
 
