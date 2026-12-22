@@ -62,6 +62,11 @@ class ObjectManager{
         const circle = new CircleManager();
         this.Store.push(circle);
         break;
+      case "rectangle":
+        console.log("adding type:", objectType);
+        const rectMgr = new RectangleManager();
+        this.Store.push(rectMgr);
+        break;
       default:
         break;
     }
@@ -82,7 +87,7 @@ class ObjectManager{
   }
 
   remove(){
-    if(this.getSelectedObjectIndex == null){
+    if(this.getSelectedObjectIndex() == null){
       console.log("select the layer");
       return
     }
@@ -93,6 +98,169 @@ class ObjectManager{
   draw(){
     this.Store.forEach(item => item.draw())
   }
+
+}
+
+class RectangleManager {
+  mode = 0; // 0 for disable capture, 1 for capture node, 2 for node selection
+  Nodes = [];
+  filledShape = false;
+  objectType = "rectangle";
+  fillColor = null;
+
+  toggleCapture() {
+    this.mode = this.mode ? 0 : 1;
+    return this.mode;
+  }
+
+  toggleSelectNode() {
+    this.mode = this.mode == 2 ? 0 : 2;
+  }
+
+  toggleFilledShape() {
+    this.filledShape = !this.filledShape;
+    if (this.filledShape && !this.fillColor) {
+      this.fillColor = canvasSetup.selectedColor;
+    }
+  }
+
+  clearPoints() {
+    this.Nodes = [];
+  }
+
+  addNode() {
+    if (this.mode != 1) {
+      return;
+    }
+    if (!isMouseOnCanvas()) {
+      return;
+    }
+    const newNode = {
+      x: mouseX,
+      y: mouseY,
+      width: 80,
+      height: 50,
+      stroke: 1,
+      selected: false,
+    };
+    this.Nodes.push(newNode);
+  }
+
+  selectNode() {
+    const diff = 20;
+    if (!isMouseOnCanvas()) {
+      return;
+    }
+    let selectedNodeIndex = null;
+    this.Nodes.forEach((item, index) => {
+      if (
+        item.x + diff >= mouseX &&
+        item.x - diff <= mouseX &&
+        item.y + diff >= mouseY &&
+        item.y - diff <= mouseY
+      ) {
+        selectedNodeIndex = index;
+      }
+    });
+    if (selectedNodeIndex != null) {
+      this.Nodes[selectedNodeIndex].selected = !this.Nodes[selectedNodeIndex].selected;
+    }
+  }
+
+  draw() {
+    if (this.Nodes.length == 0) {
+      return;
+    }
+
+    for (let i = 0; i < this.Nodes.length; i++) {
+      const item = this.Nodes[i];
+
+      if (this.filledShape) {
+        fill(this.fillColor || canvasSetup.selectedColor);
+      } else {
+        noFill();
+      }
+
+      stroke("gray");
+      strokeWeight(item.stroke);
+      rect(item.x, item.y, item.width, item.height);
+
+      drawNode(item.x, item.y, item.selected);
+    }
+
+    noStroke();
+    noFill();
+  }
+
+  resize(width, height = null) {
+    this.Nodes.forEach((element) => {
+      if (element.selected) {
+        element.width = width;
+        if (height !== null) {
+          element.height = height;
+        }
+      }
+    });
+  }
+
+  setStroke(size) {
+    this.Nodes.forEach((element) => {
+      if (element.selected) {
+        element.stroke = size;
+      }
+    });
+  }
+
+  moveSelectedNodes(xy) {
+    const nodes = this.getSelectedNodebyIndex();
+    if (nodes.length) {
+      console.log("moving nodes:", nodes);
+      for (const i of nodes) {
+        this.Nodes[i].x = this.Nodes[i].x + xy.diffX;
+        this.Nodes[i].y = this.Nodes[i].y + xy.diffY;
+      }
+    }
+  }
+
+  getSelectedNodebyIndex() {
+    let nodes = [];
+    this.Nodes.forEach((element, index) => {
+      if (element.selected == true) {
+        nodes.push(index);
+      }
+    });
+    return nodes;
+  }
+
+  deleteSelectedNodes() {
+    const selectedNodes = this.getSelectedNodebyIndex();
+    console.log("deleting nodes:", selectedNodes);
+    if (selectedNodes.length) {
+      for (let i of selectedNodes.toReversed()) {
+        this.Nodes.splice(i, 1);
+      }
+    }
+  }
+
+  selectAllNodes() {
+    this.Nodes.forEach((item) => {
+      item.selected = true;
+    });
+  }
+
+  UnSelectAllNodes() {
+    this.Nodes.forEach((item) => {
+      item.selected = false;
+    });
+  }
+
+  setHeight(height) {
+  this.Nodes.forEach((element) => {
+    if (element.selected) {
+      element.height = height;
+    }
+  });
+}
 
 }
 
@@ -438,7 +606,6 @@ function isMouseOnCanvas() {
   return true;
 }
 
-// const polyMgr = new PolylineManager();
 const mouseTracker = new MouseTracker(moveSelectedNodesCallback);
 
 const objMgr = new ObjectManager();
@@ -478,4 +645,11 @@ function setWidth(width){
 
 function setStroke(size){
   objMgr.Store[objMgr.getSelectedObjectIndex()].setStroke(size);
+}
+
+function setHeight(height) {
+  const obj = objMgr.Store[objMgr.getSelectedObjectIndex()];
+  if (obj && typeof obj.setHeight === "function") {
+    obj.setHeight(Number(height));
+  }
 }
