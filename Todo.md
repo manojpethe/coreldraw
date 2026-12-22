@@ -10,3 +10,5 @@
 22 December 2026
 
 1. enable stroke width control and write updates to circle and pyly manager - done
+2. export the drawing to svg file
+3. add support for ellipse, square, rectangle, etc.
