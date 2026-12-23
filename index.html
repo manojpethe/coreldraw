@@ -20,29 +20,43 @@
   </style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoralDRAW</title>
+  <title>Cor@lDRAW</title>
   <!-- <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script> -->
   <script src="./lib/p5.min.js"></script>
 </head>
 <body style="padding: 0px; margin: 0px; background-color: gray;" onload="splash()">
-  <div style="display:flex">
+  <div style="width: 1000px; margin: 0 auto;">
+  <div style="display:flex;  width: 1000px;">
     <div class="btn-pill">Objects >></div>
     <select onchange="objMgr.setSelectedObjectIndex(this.value);" class="btn-pill" id="selectObj">
     </select>
-    <button class="btn-pill" onclick="objMgr.add('polyline'); objMgr.chooseHigherObjectIndex()">Polyline/Shape</button>
-    <button class="btn-pill" onclick="objMgr.add('circle'); objMgr.chooseHigherObjectIndex()">Circle</button>
-    <button class="btn-pill" onclick="objMgr.add('rectangle'); objMgr.chooseHigherObjectIndex()">Rectangle</button>
+    <button class="btn-pill" onclick="objMgr.add('polyline'); objMgr.chooseHigherObjectIndex()">Polyline/Shape
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+    <button class="btn-pill" onclick="objMgr.add('circle'); objMgr.chooseHigherObjectIndex()">Circle
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" stroke-dasharray="45 18" />
+      </svg>
+    </button>
+    <button class="btn-pill" onclick="objMgr.add('rectangle'); objMgr.chooseHigherObjectIndex()">Rectangle
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <line x1="2" y1="10" x2="22" y2="10" />
+      </svg>
+    </button>
     <button class="btn-pill" onclick="objMgr.remove(); objMgr.chooseHigherObjectIndex()">Remove Object</button>
   </div>
 
   <div style="display:flex">
     <div class="btn-pill">Nodes >></div>
-    <button  class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Create</button>
+    <button  class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Create +</button>
     <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].clearPoints()">Truncate all</button>
-    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleSelectNode()">Select</button>
-    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].deleteSelectedNodes()">Delete</button>
-    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect all</button>
-    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select all</button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleSelectNode()">Select = </button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].deleteSelectedNodes()">Delete - </button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect all != </button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select all == </button>
   </div>
 
   <div style="display:flex">
@@ -127,8 +141,15 @@
     }
   </script>
 
-<div id="splashScreen" style="display:block; position:absolute; top:10px; left:10px;" >
-  <img style="height: 80vh" src="./img/coral.png" />
+<div id="splashScreen" style="display:block; position:absolute; top:10px; " >
+  <div style="width: 1000px; margin: 0 auto;">
+    <img style="height: 80vh" src="./img/coral.png" />
+  </div>
+</div>
+
+<div style="font-size: 1rem; font-family: Verdana, Geneva, Tahoma, sans-serif; color: darkslategrey; padding-left: 1rem;">
+  Author: Manoj Pethe | CoralDRAW | December 2026
+</div>
 </div>
 
 </body>
