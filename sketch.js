@@ -102,6 +102,13 @@ class ObjectManager{
     this.Store.forEach(item => item.draw())
   }
 
+  chooseHigherObjectIndex(){
+    if(this.Store.length == 0){
+      return
+    }
+    this.setSelectedObjectIndex(this.Store.length - 1);
+  }
+
 }
 
 class RectangleManager {

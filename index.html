@@ -7,13 +7,15 @@
     margin: 3px;
     align-items: center;
     justify-content: center;
-    padding: 0 1.25rem;
+    padding: 0 1rem;
     border-radius: 0.5rem;
-    height: 2.5rem;
+    height: 2rem;
     font-size: 1rem;
     line-height: 1;
     border: 1px solid transparent;
     cursor: pointer;
+    background-color: gainsboro;
+    color: black;
   }
   </style>
   <meta charset="UTF-8" />
@@ -24,22 +26,23 @@
 </head>
 <body style="padding: 0px; margin: 0px; background-color: gray;" onload="splash()">
   <div style="display:flex">
+    <div class="btn-pill">Objects >></div>
     <select onchange="objMgr.setSelectedObjectIndex(this.value);" class="btn-pill" id="selectObj">
     </select>
-    <button class="btn-pill" style="background-color: green;" onclick="objMgr.add('polyline')">Add Shape (Polyline)</button>
-    <button class="btn-pill" style="background-color: rgb(243, 215, 133);" onclick="objMgr.add('circle')">Add Circle</button>
-    <button class="btn-pill" style="background-color: rgb(135, 206, 235);" onclick="objMgr.add('rectangle')">Add Rectangle</button>
-    <button class="btn-pill" style="background-color: rgb(85, 81, 70); color: white;" onclick="objMgr.remove()">Remove Object</button>
+    <button class="btn-pill" onclick="objMgr.add('polyline'); objMgr.chooseHigherObjectIndex()">Polyline/Shape</button>
+    <button class="btn-pill" onclick="objMgr.add('circle'); objMgr.chooseHigherObjectIndex()">Circle</button>
+    <button class="btn-pill" onclick="objMgr.add('rectangle'); objMgr.chooseHigherObjectIndex()">Rectangle</button>
+    <button class="btn-pill" onclick="objMgr.remove(); objMgr.chooseHigherObjectIndex()">Remove Object</button>
   </div>
 
   <div style="display:flex">
-    <button style="background-color: green;" class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Add Nodes</button>
-    <button class="btn-pill" style="background-color: white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].clearPoints()">Clear</button>
-    <button class="btn-pill" style="background-color: brown; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleSelectNode()">Select</button>
-    <button class="btn-pill" style="background-color: purple; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].deleteSelectedNodes()">Delete</button>
-    <button class="btn-pill" style="background-color: darkred; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleFilledShape()">Filled Shape</button>
-    <button class="btn-pill" style="background-color: black; color:white;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect</button>
-    <button class="btn-pill" style="background-color: white; color:black;" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select All</button>
+    <div class="btn-pill">Nodes >></div>
+    <button  class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Create</button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].clearPoints()">Truncate all</button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleSelectNode()">Select</button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].deleteSelectedNodes()">Delete</button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].UnSelectAllNodes()">Unselect all</button>
+    <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].selectAllNodes()">Select all</button>
   </div>
 
   <div style="display:flex">
@@ -86,8 +89,11 @@
       <input onchange="selectColor(this.value)" type="color" id="foreground" name="foreground" value="#008000" />
       <label for="foreground">&nbsp; Pick color</label>
     </div>
+    <div>
+      <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleFilledShape()">Toggle Fill</button>
+    </div>
   </div>
-  <main style="padding: 10px;" id="canvas-holder"></main>
+  <main style="padding: 3px;" id="canvas-holder"></main>
 
 
   <script src="sketch.js"></script>
@@ -117,7 +123,7 @@
       const splashDiv = document.getElementById("splashScreen");
       setTimeout(()=>{
         splashDiv.style = "display: none;"
-      },1000)
+      },800)
     }
   </script>
 
