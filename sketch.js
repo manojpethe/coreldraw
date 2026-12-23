@@ -81,7 +81,7 @@ class ObjectManager{
     this.selectedObjectIndex = num
   }
 
-  getSelectedObjectIndex(num){
+  getSelectedObjectIndex(){
     return this.selectedObjectIndex
   }
 
@@ -621,7 +621,7 @@ const mouseTracker = new MouseTracker(moveSelectedNodesCallback);
 const objMgr = new ObjectManager();
 
 function moveSelectedNodesCallback(data){
-  if(!objMgr.getSelectedObjectIndex()){
+  if(objMgr.getSelectedObjectIndex() == null){
     return
   }
   objMgr.Store[objMgr.getSelectedObjectIndex()].moveSelectedNodes(data)
