@@ -22,7 +22,7 @@
   <!-- <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script> -->
   <script src="./lib/p5.min.js"></script>
 </head>
-<body style="padding: 0px; margin: 0px; background-color: gray;">
+<body style="padding: 0px; margin: 0px; background-color: gray;" onload="splash()">
   <main id="canvas-holder"></main>
 
   <div style="display:flex">
@@ -47,7 +47,7 @@
   <div style="display:flex">
     <div class="btn-pill" style="background-color: white; color:black;">
       <label for="width">Width</label>
-      <input type="range" id="width" min="0" max="200" list="width-marks" onchange="setWidth(this.value)">
+      <input type="range" id="width" min="0" max="400" list="width-marks" onchange="setWidth(this.value)">
       <datalist id="width-marks">
         <option value="0"></option>
         <option value="25"></option>
@@ -60,7 +60,7 @@
 
     <div class="btn-pill" style="background-color: white; color:black;">
       <label for="height">Height</label>
-      <input type="range" id="height" min="0" max="200" list="height-marks" onchange="setHeight(this.value)">
+      <input type="range" id="height" min="0" max="400" list="height-marks" onchange="setHeight(this.value)">
       <datalist id="height-marks">
         <option value="0"></option>
         <option value="25"></option>
@@ -111,6 +111,19 @@
         select.add(newOption);
       });
     }
+
+    function splash(){
+      console.log("Welcome!");
+      const splashDiv = document.getElementById("splashScreen");
+      setTimeout(()=>{
+        splashDiv.style = "display: none;"
+      },1000)
+    }
   </script>
+
+<div id="splashScreen" style="display:block; position:absolute; top:10px; left:10px;" >
+  <img style="height: 80vh" src="./img/coral.png" />
+</div>
+
 </body>
 </html>
