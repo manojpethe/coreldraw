@@ -15,3 +15,4 @@
 4. add ellipse tool
 
 bug identified: drag starts even if you click outside canvas. - fixed
+bug identified: first layer , drag doesnt work - TB investigated
