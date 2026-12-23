@@ -37,14 +37,14 @@ function mousePressed(){
   mouseTracker.setXY(mouseX,mouseY);
 }
 
-function mouseReleased() {
-  if (isMouseOnCanvas() ){
+function mouseReleased(event) {
+  if (isMouseOnCanvas(event) ){
     mouseTracker.resetXY()
   }
 }
 
-function mouseDragged() {
-  if(!isMouseOnCanvas()){
+function mouseDragged(event) {
+  if(!isMouseOnCanvas(event)){
     return
   }
   mouseTracker.startDrag(mouseX, mouseY);
@@ -603,10 +603,10 @@ class MouseTracker {
 }
 
 function isMouseOnCanvas() {
-  if (canvasSetup.width < mouseX || canvasSetup.height < mouseY) {
-    return false;
+  if (canvasSetup.width >= mouseX && canvasSetup.height >= mouseY && mouseX >= 0 && mouseY >= 0 ) {
+    return true;
   }
-  return true;
+  return false;
 }
 
 const mouseTracker = new MouseTracker(moveSelectedNodesCallback);

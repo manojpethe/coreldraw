@@ -23,8 +23,6 @@
   <script src="./lib/p5.min.js"></script>
 </head>
 <body style="padding: 0px; margin: 0px; background-color: gray;" onload="splash()">
-  <main id="canvas-holder"></main>
-
   <div style="display:flex">
     <select onchange="objMgr.setSelectedObjectIndex(this.value);" class="btn-pill" id="selectObj">
     </select>
@@ -89,6 +87,8 @@
       <label for="foreground">&nbsp; Pick color</label>
     </div>
   </div>
+  <main style="padding: 10px;" id="canvas-holder"></main>
+
 
   <script src="sketch.js"></script>
   <script>
