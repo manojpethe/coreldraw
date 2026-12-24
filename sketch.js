@@ -78,6 +78,9 @@ function moveSelectedNodesCallback(data){
 // generic functions
 
 function drawNode(x, y, ifSelected){
+  if (objMgr.nodeDisplay == false){
+    return
+  }
   const nodewidth = 10;
   const midPoint = nodewidth / 2;
   strokeWeight(1);

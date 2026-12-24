@@ -12,7 +12,7 @@
 1. enable stroke width control and write updates to circle and pyly manager - done
 2. add rectangle tool - done
 3. export the drawing to svg file
-4. add ellipse tool
+4. add ellipse tool - done
 
 bug identified: drag starts even if you click outside canvas. - fixed
 
@@ -21,3 +21,7 @@ bug identified: drag starts even if you click outside canvas. - fixed
 
 1. Stroke color picker
 bug identified: first layer , drag doesnt work - fixed
+
+24 December 2026
+
+1. node display switch
