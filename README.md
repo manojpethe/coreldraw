@@ -4,13 +4,13 @@ Underlying Canvas wrapper is P5.js
 ## How to use
 Visit https://manojpethe.github.io/coreldraw/
 
-Step 1: create Object, choose from Polyline, curvyline, circle, reactangle
+- Step 1: create Object, choose from Polyline, curvyline, circle, reactangle
         This will add an Object to the drop down list to chose from.
         As soon as you create new Object, Canvas will switch to the newest Object
-Step 2: Add a Node to Object and get used to drawing Objects
+- Step 2: Add a Node to Object and get used to drawing Objects
         You can chose Height, Width, Stroke, Color of the object.
         Use Switch button to turn off the nodes while exporting your work to PNG file.
-Step 3: Press "S" to export your work as PNG file.
+- Step 3: Press "S" to export your work as PNG file.
 
 ## Features
 - Vector Drawing
