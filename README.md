@@ -1,5 +1,5 @@
 # Coraldraw
-This is an attempt to create a web version of Vector Draing program.
+This is an attempt to create a web version of Vector Drawing program.
 Underlying Canvas wrapper is P5.js
 ## How to use
 Visit https://manojpethe.github.io/coreldraw/
