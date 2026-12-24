@@ -35,7 +35,12 @@
     <div class="btn-pill">Objects >></div>
     <select onchange="objMgr.setSelectedObjectIndex(this.value);" class="btn-pill" id="selectObj">
     </select>
-    <button class="btn-pill" onclick="objMgr.add('polyline'); objMgr.chooseHigherObjectIndex()">Polyline/Shape
+    <button class="btn-pill" onclick="objMgr.add('polyline'); objMgr.chooseHigherObjectIndex()">Polyline
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+    <button class="btn-pill" onclick="objMgr.add('curvyline'); objMgr.chooseHigherObjectIndex()">Curvyline
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
         <polyline points="9 18 15 12 9 6" />
       </svg>

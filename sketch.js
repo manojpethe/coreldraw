@@ -13,6 +13,13 @@ function draw() {
   objMgr.draw();
 }
 
+function keyPressed() {
+  if (key === 's' || key === 'S') {
+    saveCanvas('my-sketch', 'png');
+    return false; // prevents browser default if needed
+  }
+}
+
 function mouseClicked() {
   console.log("selected Mode:",objMgr.Store[objMgr.getSelectedObjectIndex()]?.mode || 0)
   switch (objMgr.Store[objMgr.getSelectedObjectIndex()]?.mode || 0) {
