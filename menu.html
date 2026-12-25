@@ -1,0 +1,185 @@
+<html>
+    <head>
+
+        <style>
+            .desktop-menubar {
+  display: flex;
+  background-color: #f3f3f3;
+  border-bottom: 1px solid #d1d1d1;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  user-select: none;
+  padding: 2px 6px;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-trigger {
+  background: transparent;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: default;
+  color: #222;
+}
+
+.menu-trigger:hover,
+.menu-item.open .menu-trigger {
+  background-color: #e0e0e0;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 4px;
+  z-index: 1000;
+}
+
+.menu-item.open .dropdown {
+  display: block;
+}
+
+.dropdown li button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #222;
+  cursor: default;
+  text-align: left;
+}
+
+.dropdown li button span {
+  color: #777;
+  font-size: 12px;
+  margin-left: 24px;
+}
+
+.dropdown li button:hover {
+  background-color: #0066cc;
+  color: #ffffff;
+}
+
+.dropdown li button:hover span {
+  color: #e0e0e0;
+}
+
+.dropdown .separator {
+  height: 1px;
+  background-color: #e5e5e5;
+  margin: 4px 0;
+}
+
+        </style>
+
+    </head>
+    <body>
+        <nav class="desktop-menubar" id="menubar" role="menubar">
+  <div class="menu-item">
+    <button class="menu-trigger" aria-expanded="false">File</button>
+    <ul class="dropdown" role="menu">
+      <li><button role="menuitem">New File <span>Ctrl+N</span></button></li>
+      <li><button onclick="console.log('Hello from open menu...')" role="menuitem">Open... <span>Ctrl+O</span></button></li>
+      <li class="separator"></li>
+      <li><button role="menuitem">Save <span>Ctrl+S</span></button></li>
+      <li><button role="menuitem">Exit</button></li>
+    </ul>
+  </div>
+
+  <div class="menu-item">
+    <button class="menu-trigger" aria-expanded="false">Edit</button>
+    <ul class="dropdown" role="menu">
+      <li><button role="menuitem">Undo <span>Ctrl+Z</span></button></li>
+      <li><button role="menuitem">Redo <span>Ctrl+Y</span></button></li>
+      <li class="separator"></li>
+      <li><button role="menuitem">Cut <span>Ctrl+X</span></button></li>
+      <li><button role="menuitem">Copy <span>Ctrl+C</span></button></li>
+      <li><button role="menuitem">Paste <span>Ctrl+V</span></button></li>
+    </ul>
+  </div>
+
+  <div class="menu-item">
+    <button class="menu-trigger" aria-expanded="false">View</button>
+    <ul class="dropdown" role="menu">
+      <li><button role="menuitem">Zoom In <span>Ctrl++</span></button></li>
+      <li><button role="menuitem">Zoom Out <span>Ctrl+-</span></button></li>
+      <li><button role="menuitem">Full Screen <span>F11</span></button></li>
+    </ul>
+  </div>
+</nav>
+
+    </body>
+    <script>
+const menubar = document.getElementById('menubar');
+const menuItems = menubar.querySelectorAll('.menu-item');
+let isMenuActive = false;
+
+function closeAllMenus() {
+  menuItems.forEach((item) => {
+    item.classList.remove('open');
+    item.querySelector('.menu-trigger').setAttribute('aria-expanded', 'false');
+  });
+  isMenuActive = false;
+}
+
+function openMenu(item) {
+  closeAllMenus();
+  item.classList.add('open');
+  item.querySelector('.menu-trigger').setAttribute('aria-expanded', 'true');
+  isMenuActive = true;
+}
+
+menuItems.forEach((item) => {
+  const trigger = item.querySelector('.menu-trigger');
+
+  // Toggle open/close on click
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = item.classList.contains('open');
+    if (isOpen) {
+      closeAllMenus();
+    } else {
+      openMenu(item);
+    }
+  });
+
+  // Switch menus on hover if the menubar is already active
+  trigger.addEventListener('mouseenter', () => {
+    if (isMenuActive && !item.classList.contains('open')) {
+      openMenu(item);
+    }
+  });
+});
+
+// Close when clicking anywhere outside or selecting an action
+document.addEventListener('click', (e) => {
+  if (!menubar.contains(e.target) || e.target.closest('.dropdown button')) {
+    closeAllMenus();
+  }
+});
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeAllMenus();
+  }
+});
+
+    </script>
+</html>
