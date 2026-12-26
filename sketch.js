@@ -18,6 +18,11 @@ function keyPressed() {
     saveCanvas('my-sketch', 'png');
     return false; // prevents browser default if needed
   }
+    if (key === 'v' || key === 'V') {
+    objMgr.getSVG();
+    return false; // prevents browser default if needed
+  }
+
 }
 
 function mouseClicked() {
