@@ -11,7 +11,7 @@
 
 1. enable stroke width control and write updates to circle and pyly manager - done
 2. add rectangle tool - done
-3. export the drawing to svg file - in progress
+3. export the drawing to svg file - done
 4. add ellipse tool - done
 
 bug identified: drag starts even if you click outside canvas. - fixed
@@ -25,3 +25,7 @@ bug identified: first layer , drag doesnt work - fixed
 24 December 2026
 
 1. node display switch - done
+
+27 December 2026
+
+1. Add export to SVG button on toolbar
