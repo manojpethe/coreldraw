@@ -32,7 +32,7 @@
     CoralDRAW!
   </div>
   <div style="display:flex;  width: 1000px;">
-    <div class="btn-pill">Objects >></div>
+    <div class="btn-pill">Objects=></div>
     <select onchange="objMgr.setSelectedObjectIndex(this.value);" class="btn-pill" id="selectObj">
     </select>
     <button class="btn-pill" onclick="objMgr.add('polyline'); objMgr.chooseHigherObjectIndex()">Polyline
@@ -40,27 +40,15 @@
         <polyline points="9 18 15 12 9 6" />
       </svg>
     </button>
-    <button class="btn-pill" onclick="objMgr.add('curvyline'); objMgr.chooseHigherObjectIndex()">Curvyline
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="9 18 15 12 9 6" />
-      </svg>
-    </button>
-    <button class="btn-pill" onclick="objMgr.add('circle'); objMgr.chooseHigherObjectIndex()">Circle
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10" stroke-dasharray="45 18" />
-      </svg>
-    </button>
-    <button class="btn-pill" onclick="objMgr.add('rectangle'); objMgr.chooseHigherObjectIndex()">Rectangle
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="2" y="5" width="20" height="14" rx="2" />
-        <line x1="2" y1="10" x2="22" y2="10" />
-      </svg>
-    </button>
-    <button class="btn-pill" onclick="objMgr.remove(); objMgr.chooseHigherObjectIndex()">Remove Object</button>
+    <button class="btn-pill" onclick="objMgr.add('curvyline'); objMgr.chooseHigherObjectIndex()">Curvyline ੭</button>
+    <button class="btn-pill" onclick="objMgr.add('circle'); objMgr.chooseHigherObjectIndex()">Circle 〇</button>
+    <button class="btn-pill" onclick="objMgr.add('rectangle'); objMgr.chooseHigherObjectIndex()">Rectangle ⎕</button>
+    <button class="btn-pill" onclick="objMgr.remove(); objMgr.chooseHigherObjectIndex()">🗑️ Object</button>
+    <button class="btn-pill" command="show-modal" commandfor="help-dialog"><span><b>Help❓</b></span></button>
   </div>
 
   <div style="display:flex">
-    <div class="btn-pill">Nodes >></div>
+    <div class="btn-pill">Nodes=></div>
     <button  class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleCapture()">Create +</button>
     <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].clearPoints()">Truncate all</button>
     <button class="btn-pill" onclick="objMgr.Store[objMgr.getSelectedObjectIndex()].toggleSelectNode()">Select = </button>
@@ -120,8 +108,29 @@
   </div>
   <main style="padding: 3px;" id="canvas-holder"></main>
 
+<div id="splashScreen" style="display:block; position:absolute; top:10px; " >
+  <div style="width: 1000px; margin: 0 auto;">
+    <img style="height: 80vh" src="./img/coral.png" />
+  </div>
+</div>
 
+<div style="font-size: 1rem; font-family: Verdana, Geneva, Tahoma, sans-serif; color: darkslategrey; padding-left: 1rem;">
+  Developer: Manoj Pethe | CoralDRAW | December 2026
+</div>
+</div>
 
+<dialog id="help-dialog" style="width: 50vw; border-color: darkslateblue; border-radius: 25px;">
+  <h1 style="color: indianred;">CoralDRAW!</h1>
+  <img src="./img/coral.png" width="200px" />
+  <h2>How to draw?</h2>
+  <p>SVG is made of layers. Start with the lowest layer, something like background sky. Then the layer above would be like a mountain. Then you can draw a ground, and then comes to house on top on the ground.</p>
+  <p>Likewise pick the right tool for the layer and click on Create Node to create an object like, circle, rectangle or polyline or curve to create various shapes to form any desired object.</p>
+  <p>You might have to switch between select and create and Move nodes to correct the layout you have drawn on the canvas.</p>
+  <p>You can switch the objects/layers using the drop down on the top next to Objects label on top left.</p>
+  <button class="btn-pill" commandfor="help-dialog" command="close">Close</button>
+</dialog>
+
+</body>
   <script>
     setInterval(() => {
       populateDropdown();
@@ -151,17 +160,4 @@
       },800)
     }
   </script>
-
-<div id="splashScreen" style="display:block; position:absolute; top:10px; " >
-  <div style="width: 1000px; margin: 0 auto;">
-    <img style="height: 80vh" src="./img/coral.png" />
-  </div>
-</div>
-
-<div style="font-size: 1rem; font-family: Verdana, Geneva, Tahoma, sans-serif; color: darkslategrey; padding-left: 1rem;">
-  Developer: Manoj Pethe | CoralDRAW | December 2026
-</div>
-</div>
-
-</body>
 </html>

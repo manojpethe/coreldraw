@@ -15,11 +15,13 @@ function draw() {
 
 function keyPressed() {
   if (key === 's' || key === 'S') {
-    saveCanvas('my-sketch', 'png');
+    // saveCanvas('my-sketch', 'png');
+    saveJSON(objMgr, 'my-sketch-data.json');
     return false; // prevents browser default if needed
   }
     if (key === 'v' || key === 'V') {
-    objMgr.getSVG();
+    const svgData = objMgr.getSVG();
+    saveStrings(svgData.split('\n'), 'my-sketch-data.svg');
     return false; // prevents browser default if needed
   }
 

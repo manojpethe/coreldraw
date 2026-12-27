@@ -29,3 +29,4 @@ bug identified: first layer , drag doesnt work - fixed
 27 December 2026
 
 1. Add export to SVG button on toolbar
+2. Help button and a help dialog added to share basics of how to draw. - done
