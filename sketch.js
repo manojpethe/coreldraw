@@ -16,16 +16,24 @@ function draw() {
 function keyPressed() {
   if (key === 's' || key === 'S') {
     // saveCanvas('my-sketch', 'png');
-    saveJSON(objMgr, 'my-sketch-data.json');
+    saveToFile()
     return false; // prevents browser default if needed
   }
     if (key === 'v' || key === 'V') {
-    const svgData = objMgr.getSVG();
-    saveStrings(svgData.split('\n'), 'my-sketch-data.svg');
+    exportToSVG()
     return false; // prevents browser default if needed
   }
-
 }
+
+function saveToFile(){
+  saveJSON(objMgr, 'my-sketch-data.json');
+}
+
+function exportToSVG(){
+  const svgData = objMgr.getSVG();
+  saveStrings(svgData.split('\n'), 'my-sketch-data.svg');
+}
+
 
 function mouseClicked() {
   console.log("selected Mode:",objMgr.Store[objMgr.getSelectedObjectIndex()]?.mode || 0)

@@ -9,12 +9,16 @@
     justify-content: center;
     padding: 0 1rem;
     border-radius: 0.5rem;
-    height: 2rem;
+    height: 1.8rem;
     font-size: 1rem;
     line-height: 1;
     border: 1px solid transparent;
     cursor: pointer;
     background-color: gainsboro;
+    color: black;
+  }
+  .btn-pill:hover {
+    background-color: rgb(192, 227, 245);
     color: black;
   }
   </style>
@@ -24,13 +28,22 @@
   <!-- <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script> -->
   <script src="./lib/p5.min.js"></script>
   <script src="./lib/coral.js"></script>
+  <script src="./lib/utils.js"></script>
   <script src="sketch.js"></script>
 </head>
 <body style="padding: 0px; margin: 0px; background-color: gray;" onload="splash()">
   <div style="width: 1008px; margin: 0 auto; background-color:white ; border-radius: 5px;">
-  <div style="border-bottom: 2px; border-top: 0px; border-left: 0px; border-right: 0px; border-style: double; border-color: gray; font-size: 2rem; font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; color: rgb(243, 64, 24); padding-left: 0.5rem;">
-    CoralDRAW!
-  </div>
+  <div style="display:flex; justify-content: space-between; border-bottom: 2px; border-top: 0px; border-left: 0px; border-right: 0px; border-style: double; border-color: gray; font-size: 2rem; font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; color: rgb(243, 64, 24); padding-left: 0.5rem;">
+    <div>
+      <span>CoralDRAW!</span>
+    </div>
+    <div>
+      <button class="btn-pill" onclick="openFile()">Open📂</button>
+      <button class="btn-pill" onclick="saveToFile()">Save💾</button>
+      <button class="btn-pill" onclick="exportToSVG()">SVG 🖼️</button>
+    </div>
+    </div>
+
   <div style="display:flex;  width: 1000px;">
     <div class="btn-pill">Objects=></div>
     <select onchange="objMgr.setSelectedObjectIndex(this.value);" class="btn-pill" id="selectObj">
@@ -114,7 +127,7 @@
   </div>
 </div>
 
-<div style="font-size: 1rem; font-family: Verdana, Geneva, Tahoma, sans-serif; color: darkslategrey; padding-left: 1rem;">
+<div style="font-size: 1rem; font-family: Verdana, Geneva, Tahoma, sans-serif; color: darkslateblue; padding-left: 1rem;">
   Developer: Manoj Pethe | CoralDRAW | December 2026
 </div>
 </div>
