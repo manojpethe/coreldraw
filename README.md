@@ -14,4 +14,5 @@ Visit https://manojpethe.github.io/coreldraw/
 
 ## Features
 - Vector Drawing
-- Export work to SVG format - work in progress
+- Save / Reload work in json file
+- Export work to SVG format
