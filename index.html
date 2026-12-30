@@ -132,14 +132,15 @@
 </div>
 </div>
 
-<dialog id="help-dialog" style="width: 50vw; border-color: darkslateblue; border-radius: 25px;">
+<dialog id="help-dialog" style="width: 50vw; border-color: darkslateblue; border-radius: 25px; ">
   <h1 style="color: indianred;">CoralDRAW!</h1>
-  <img src="./img/coral.png" width="200px" />
+  <img src="./img/coral.png" width="200px" style="float:left; margin-right: 20px; margin-bottom: 5px;" />
   <h2>How to draw?</h2>
   <p>SVG is made of layers. Start with the lowest layer, something like background sky. Then the layer above would be like a mountain. Then you can draw a ground, and then comes to house on top on the ground.</p>
   <p>Likewise pick the right tool for the layer and click on Create Node to create an object like, circle, rectangle or polyline or curve to create various shapes to form any desired object.</p>
   <p>You might have to switch between select and create and Move nodes to correct the layout you have drawn on the canvas.</p>
   <p>You can switch the objects/layers using the drop down on the top next to Objects label on top left.</p>
+  <p>Use buttons on top right to load (json), save (json) and export (svg) file.</p>
   <button class="btn-pill" commandfor="help-dialog" command="close">Close</button>
 </dialog>
 
